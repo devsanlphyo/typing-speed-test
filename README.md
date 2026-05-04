@@ -43,8 +43,8 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [https://github.com/sanlphyo/typing-speed-test](https://github.com/sanlphyo/typing-speed-test)
-- Live Site URL: [https://sanlphyo.github.io/typing-speed-test/](https://sanlphyo.github.io/typing-speed-test/)
+- Solution URL: [https://github.com/devsanlphyo/typing-speed-test](https://github.com/devsanlphyo/typing-speed-test)
+- Live Site URL: [https://devsanlphyo.github.io/typing-speed-test/](https://devsanlphyo.github.io/typing-speed-test/)
 
 ## My process
 
@@ -94,9 +94,9 @@ I used Antigravity to help me scaffold the project, organize the assets, and bui
 
 ## Author
 
-- Website - [Your Name](https://www.your-site.com)
-- Frontend Mentor - [@yourusername](https://www.frontendmentor.io/profile/yourusername)
-- Twitter - [@yourusername](https://www.twitter.com/yourusername)
+- Website - [devsanlphyo](https://github.com/devsanlphyo)
+- Frontend Mentor - [@devsanlphyo](https://www.frontendmentor.io/profile/devsanlphyo)
+- Twitter - [@devsanlphyo](https://www.twitter.com/devsanlphyo)
 
 ## Acknowledgments
 
