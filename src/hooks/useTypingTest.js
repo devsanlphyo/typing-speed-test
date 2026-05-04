@@ -8,6 +8,7 @@ export function useTypingTest() {
   
   const [passageText, setPassageText] = useState('');
   const [typedText, setTypedText] = useState('');
+  const [totalErrorsMade, setTotalErrorsMade] = useState(0);
   
   const [time, setTime] = useState(0);
   const [personalBest, setPersonalBest] = useState(
@@ -19,8 +20,8 @@ export function useTypingTest() {
 
   // Select a new passage
   const loadPassage = useCallback(() => {
-    const pool = passData.filter(p => p.id.startsWith(difficulty));
-    if (pool.length > 0) {
+    const pool = passData[difficulty];
+    if (pool && pool.length > 0) {
       const random = pool[Math.floor(Math.random() * pool.length)];
       setPassageText(random.text);
     }
@@ -31,6 +32,7 @@ export function useTypingTest() {
       loadPassage();
       setTime(mode === 'timed' ? 60 : 0);
       setTypedText('');
+      setTotalErrorsMade(0);
     }
   }, [difficulty, mode, status, loadPassage]);
 
@@ -78,9 +80,10 @@ export function useTypingTest() {
   }, [typedText.length, time, mode]);
 
   const accuracy = useMemo(() => {
-    if (typedText.length === 0) return 100;
-    return Math.round((correctCount / typedText.length) * 100);
-  }, [correctCount, typedText.length]);
+    const totalAttempts = typedText.length + (totalErrorsMade - incorrectCount);
+    if (totalAttempts === 0) return 100;
+    return Math.max(0, Math.round(((totalAttempts - totalErrorsMade) / totalAttempts) * 100));
+  }, [totalErrorsMade, typedText.length, incorrectCount]);
 
   // Finish logic and PB saving
   useEffect(() => {
@@ -110,6 +113,10 @@ export function useTypingTest() {
     } else if (e.key.length === 1) {
       // Don't allow typing beyond passage length
       if (typedText.length < passageText.length) {
+        const isError = e.key !== passageText[typedText.length];
+        if (isError) {
+          setTotalErrorsMade(prev => prev + 1);
+        }
         setTypedText(prev => prev + e.key);
       }
     }
@@ -118,7 +125,7 @@ export function useTypingTest() {
     if (mode === 'passage' && typedText.length + 1 >= passageText.length && e.key.length === 1) {
       setStatus('finished');
     }
-  }, [status, mode, typedText.length, passageText.length]);
+  }, [status, mode, typedText.length, passageText.length, totalErrorsMade]);
 
   const restart = () => {
     setStatus('idle');
