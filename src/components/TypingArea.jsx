@@ -44,7 +44,7 @@ function TypingArea({ passageText, typedText, time, wpm, accuracy, status, setSt
             return (
               <span 
                 key={index} 
-                className={`${colorClass} ${decorationClass} ${isCursor ? 'border-l-2 border-blue-400 -ml-[1px]' : ''}`}
+                className={`${colorClass} ${decorationClass} ${isCursor ? 'border-l-2 border-blue-400 -ml-[1px] animate-pulse' : ''}`}
               >
                 {char}
               </span>
