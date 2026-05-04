@@ -1,9 +1,19 @@
-import React from 'react';
+import React, { useState } from 'react';
+import Header from './components/Header';
+import Controls from './components/Controls';
+import TypingArea from './components/TypingArea';
+import ResultsModal from './components/ResultsModal';
 
 function App() {
+  const [showResults, setShowResults] = useState(false); // Placeholder state
+
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center p-4">
-      <h1 className="text-3xl font-bold text-neutral-0">Typing Speed Test</h1>
+    <div className="min-h-screen bg-neutral-900 text-neutral-400 font-sans flex flex-col items-center py-12 px-4">
+      <Header />
+      <Controls />
+      <TypingArea />
+      
+      {showResults && <ResultsModal />}
     </div>
   );
 }
