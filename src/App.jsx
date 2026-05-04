@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import Header from './components/Header';
 import Controls from './components/Controls';
 import TypingArea from './components/TypingArea';
@@ -18,11 +18,14 @@ function App() {
     handleKeyDown, restart
   } = useTypingTest();
 
+  useEffect(() => {
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [handleKeyDown]);
+
   return (
     <div 
-      className="min-h-screen bg-neutral-900 text-neutral-400 font-sans flex flex-col items-center py-12 px-4 focus:outline-none"
-      onKeyDown={handleKeyDown}
-      tabIndex={0}
+      className="min-h-screen bg-neutral-900 text-neutral-400 font-sans flex flex-col items-center py-12 px-4 outline-none"
     >
       <Header personalBest={personalBest} />
       <Controls 

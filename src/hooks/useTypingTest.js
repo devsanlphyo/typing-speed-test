@@ -102,6 +102,11 @@ export function useTypingTest() {
   // Key Handler
   const handleKeyDown = useCallback((e) => {
     if (status === 'finished') return;
+
+    // Prevent default for scrolling keys and backspace
+    if (e.key === ' ' || e.key === 'Backspace' || e.key === 'Tab') {
+      e.preventDefault();
+    }
     
     // Start game on first keypress
     if (status === 'idle' && e.key.length === 1) {
@@ -112,20 +117,25 @@ export function useTypingTest() {
       setTypedText(prev => prev.slice(0, -1));
     } else if (e.key.length === 1) {
       // Don't allow typing beyond passage length
-      if (typedText.length < passageText.length) {
-        const isError = e.key !== passageText[typedText.length];
-        if (isError) {
-          setTotalErrorsMade(prev => prev + 1);
+      setTypedText(prev => {
+        if (prev.length < passageText.length) {
+          const isError = e.key !== passageText[prev.length];
+          if (isError) {
+            setTotalErrorsMade(err => err + 1);
+          }
+          const newText = prev + e.key;
+          
+          // Auto finish passage mode
+          if (mode === 'passage' && newText.length === passageText.length) {
+            setStatus('finished');
+          }
+          
+          return newText;
         }
-        setTypedText(prev => prev + e.key);
-      }
+        return prev;
+      });
     }
-
-    // Auto finish passage mode
-    if (mode === 'passage' && typedText.length + 1 >= passageText.length && e.key.length === 1) {
-      setStatus('finished');
-    }
-  }, [status, mode, typedText.length, passageText.length, totalErrorsMade]);
+  }, [status, mode, passageText, setStatus, setTypedText, setTotalErrorsMade]);
 
   const restart = () => {
     setStatus('idle');
